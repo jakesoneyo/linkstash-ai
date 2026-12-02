@@ -93,4 +93,20 @@ describe('LinksService', () => {
       );
     });
   });
+
+  describe('listTags', () => {
+    it('링크가 하나도 안 걸린 태그는 조회 조건에서 제외한다', async () => {
+      const { service, prisma } = buildService();
+      const tagFindMany = jest.fn().mockResolvedValue([]);
+      (prisma as unknown as { tag: unknown }).tag = { findMany: tagFindMany };
+
+      await service.listTags('u1');
+
+      expect(tagFindMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { userId: 'u1', links: { some: {} } },
+        }),
+      );
+    });
+  });
 });

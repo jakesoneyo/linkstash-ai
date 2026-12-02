@@ -117,12 +117,12 @@ export class LinksService {
     await this.prisma.link.delete({ where: { id } });
   }
 
-  /** 유저의 태그 사전 — 각 태그가 걸린 링크 수를 함께 반환(필터 UI용). */
+  /** 유저의 태그 사전 — 링크가 1개 이상 걸린 태그만, 걸린 링크 수와 함께 반환(필터 UI용). 고아 태그는 숨긴다. */
   async listTags(
     userId: string,
   ): Promise<{ id: string; name: string; count: number }[]> {
     const tags = await this.prisma.tag.findMany({
-      where: { userId },
+      where: { userId, links: { some: {} } },
       include: { _count: { select: { links: true } } },
       orderBy: { name: 'asc' },
     });
