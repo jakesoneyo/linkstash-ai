@@ -79,8 +79,9 @@ export function LoginPage() {
         <input
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          type="email"
-          autoComplete="email"
+          type="text"
+          inputMode="email"
+          autoComplete="username"
           className="mb-4 w-full border border-border bg-bg px-3 py-2 font-mono text-sm text-text focus:border-accent focus:outline-none"
         />
 
